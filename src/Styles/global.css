@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #0070f3;
+  outline-offset: 2px;
+}
+
+.control-btn,
+.unit-btn {
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 0 12px;
+  color: #4d4d4d;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.control-btn:hover,
+.unit-btn:hover {
+  background: #ffffff;
+  color: #171717;
+}
+
+.control-btn.active,
+.unit-btn.active {
+  background: #171717;
+  color: #ffffff;
+  box-shadow: 0 1px 1px #0000000a;
+}
+
+.ruler-edge {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  overflow: hidden;
+  border-color: #dcdcdc;
+  background:
+    linear-gradient(#ffffffd9, #ffffffd9),
+    repeating-linear-gradient(90deg, #f5f5f5 0 1px, transparent 1px 12px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color: #171717;
+}
+
+.ruler-top,
+.ruler-bottom {
+  right: 0;
+  left: 0;
+  height: 48px;
+}
+
+.ruler-left,
+.ruler-right {
+  top: 0;
+  bottom: 0;
+  width: 48px;
+}
+
+.ruler-top {
+  top: 0;
+  border-bottom-width: 1px;
+}
+
+.ruler-bottom {
+  bottom: 0;
+  border-top-width: 1px;
+}
+
+.ruler-left {
+  left: 0;
+  border-right-width: 1px;
+}
+
+.ruler-right {
+  right: 0;
+  border-left-width: 1px;
+}
+
+.ruler-stage[data-placement="top"] .ruler-top,
+.ruler-stage[data-placement="bottom"] .ruler-bottom,
+.ruler-stage[data-placement="left"] .ruler-left,
+.ruler-stage[data-placement="right"] .ruler-right,
+.ruler-stage[data-placement="all"] .ruler-edge {
+  display: block;
+}
+
+.tick {
+  position: absolute;
+  background: #171717;
+}
+
+.ruler-top .tick,
+.ruler-bottom .tick {
+  left: var(--pos);
+  width: 1px;
+}
+
+.ruler-top .tick {
+  top: 0;
+}
+
+.ruler-bottom .tick {
+  bottom: 0;
+}
+
+.ruler-left .tick,
+.ruler-right .tick {
+  top: var(--pos);
+  height: 1px;
+}
+
+.ruler-left .tick {
+  left: 0;
+}
+
+.ruler-right .tick {
+  right: 0;
+}
+
+.ruler-top .tick.minor,
+.ruler-bottom .tick.minor {
+  height: 11px;
+}
+
+.ruler-top .tick.mid,
+.ruler-bottom .tick.mid {
+  height: 18px;
+}
+
+.ruler-top .tick.major,
+.ruler-bottom .tick.major {
+  height: 30px;
+}
+
+.ruler-left .tick.minor,
+.ruler-right .tick.minor {
+  width: 11px;
+}
+
+.ruler-left .tick.mid,
+.ruler-right .tick.mid {
+  width: 18px;
+}
+
+.ruler-left .tick.major,
+.ruler-right .tick.major {
+  width: 30px;
+}
+
+.tick b {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ruler-top .tick b {
+  top: 32px;
+  left: 4px;
+}
+
+.ruler-bottom .tick b {
+  bottom: 32px;
+  left: 4px;
+}
+
+.ruler-left .tick b {
+  top: 4px;
+  left: 32px;
+  transform-origin: left top;
+  writing-mode: vertical-rl;
+}
+
+.ruler-right .tick b {
+  top: 4px;
+  right: 32px;
+  transform-origin: right top;
+  writing-mode: vertical-rl;
+}
+
+.cal-card {
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 24px;
+  box-shadow: 0 1px 1px #00000005, 0 2px 2px #0000000a, inset 0 0 0 1px #00000005;
+}
+
+.cal-card h3 {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cal-card p {
+  margin-top: 10px;
+  color: #4d4d4d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cal-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  color: #888888;
+}
+
+.cal-action {
+  margin-top: 20px;
+  min-height: 40px;
+  border-radius: 999px;
+  background: #171717;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cal-result {
+  min-height: 22px;
+}
+
+.form-input {
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0 12px;
+  color: #171717;
+}
+
+@media (max-width: 720px) {
+  .ruler-stage {
+    min-height: 480px;
+  }
+
+  .ruler-top,
+  .ruler-bottom {
+    height: 42px;
+  }
+
+  .ruler-left,
+  .ruler-right {
+    width: 42px;
+  }
+
+  .tick b {
+    font-size: 9px;
+  }
+}

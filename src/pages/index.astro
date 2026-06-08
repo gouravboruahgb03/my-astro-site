@@ -1,0 +1,371 @@
+---
+import '../Styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Real Online Ruler is a precise browser ruler for measuring in centimeters, millimeters, inches, and pixels with auto, diagonal, and credit card calibration."
+    />
+    <title>Real Online Ruler - Accurate Screen Ruler</title>
+  </head>
+  <body class="min-h-screen bg-[#fafafa] text-[#171717] antialiased">
+    <header class="sticky top-0 z-50 border-b border-[#ebebeb] bg-white/90 backdrop-blur-xl">
+      <nav class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:px-6">
+        <a href="/" class="flex items-center gap-3" aria-label="Real Online Ruler home">
+          <span class="grid size-7 place-items-center rounded-md bg-[#171717] text-white">
+            <span class="h-3 w-3 rotate-45 border-l border-t border-white"></span>
+          </span>
+          <span class="text-sm font-medium tracking-[-0.01em]">Real Online Ruler</span>
+        </a>
+        <div class="hidden items-center gap-1 text-sm text-[#4d4d4d] md:flex">
+          <a class="rounded-full px-3 py-2 hover:bg-[#f5f5f5]" href="#ruler">Ruler</a>
+          <a class="rounded-full px-3 py-2 hover:bg-[#f5f5f5]" href="#calibrate">Calibrate</a>
+          <a class="rounded-full px-3 py-2 hover:bg-[#f5f5f5]" href="#compare">Ideas</a>
+          <a class="rounded-full px-3 py-2 hover:bg-[#f5f5f5]" href="#guide">Guide</a>
+        </div>
+        <button id="fullscreenBtn" class="h-8 rounded-md bg-[#171717] px-3 text-sm font-medium text-white">
+          Fullscreen
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="relative overflow-hidden border-b border-[#ebebeb] bg-white">
+        <div class="absolute inset-x-0 top-[-28rem] h-[42rem] opacity-70 blur-3xl" aria-hidden="true">
+          <div class="mx-auto h-full max-w-5xl rounded-full bg-[conic-gradient(from_180deg_at_50%_50%,#007cf0,#00dfd8,#7928ca,#ff0080,#ff4d4d,#f9cb28,#007cf0)]"></div>
+        </div>
+        <div class="relative mx-auto max-w-[1200px] px-4 py-16 text-center md:px-6 md:py-24">
+          <p class="mx-auto mb-5 w-fit rounded-full border border-[#ebebeb] bg-white px-3 py-1 font-mono text-xs text-[#4d4d4d] shadow-[0_1px_1px_#00000005]">
+            REALONLINERULER.COM
+          </p>
+          <h1 class="mx-auto max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-7xl">
+            A real-size ruler for every screen.
+          </h1>
+          <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#4d4d4d]">
+            Measure objects against your display with calibrated rulers on any edge. Choose automatic detection,
+            enter your screen diagonal, or match a standard credit card for the closest real-world scale.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#ruler" class="rounded-full bg-[#171717] px-5 py-3 text-sm font-medium text-white">Open ruler</a>
+            <a href="#calibrate" class="rounded-full border border-[#ebebeb] bg-white px-5 py-3 text-sm font-medium text-[#171717] shadow-[0_1px_1px_#00000005]">
+              Calibrate now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ruler" class="mx-auto max-w-[1400px] px-4 py-8 md:px-6 md:py-12">
+        <div class="mb-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p class="font-mono text-xs text-[#888888]">LIVE WORKSPACE</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">Place the ruler where it helps.</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 rounded-lg border border-[#ebebeb] bg-white p-1 shadow-[0_1px_1px_#00000005,0_2px_2px_#0000000a]">
+            <button class="control-btn active" data-placement="top">Top</button>
+            <button class="control-btn" data-placement="bottom">Bottom</button>
+            <button class="control-btn" data-placement="left">Left</button>
+            <button class="control-btn" data-placement="right">Right</button>
+            <button class="control-btn" data-placement="all">All edges</button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div
+            id="rulerStage"
+            class="ruler-stage relative min-h-[560px] overflow-hidden rounded-lg border border-[#dcdcdc] bg-white shadow-[0_1px_1px_#00000005,0_8px_16px_-8px_#00000014]"
+            data-placement="top"
+          >
+            <div class="ruler-edge ruler-top" data-axis="x"></div>
+            <div class="ruler-edge ruler-bottom" data-axis="x"></div>
+            <div class="ruler-edge ruler-left" data-axis="y"></div>
+            <div class="ruler-edge ruler-right" data-axis="y"></div>
+            <div class="absolute inset-12 grid place-items-center px-6 text-center">
+              <div class="max-w-xl">
+                <p class="font-mono text-xs text-[#888888]">CURRENT SCALE</p>
+                <div class="mt-3 text-5xl font-semibold tracking-[-0.04em]"><span id="ppiValue">96.0</span> PPI</div>
+                <p id="accuracyNote" class="mt-4 text-sm leading-6 text-[#4d4d4d]">
+                  Estimated from browser defaults. Calibrate for physical measurements.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="space-y-3">
+            <div class="rounded-lg border border-[#ebebeb] bg-white p-5 shadow-[0_1px_1px_#00000005,0_2px_2px_#0000000a]">
+              <p class="font-mono text-xs text-[#888888]">UNITS</p>
+              <div class="mt-3 grid grid-cols-3 gap-1 rounded-md bg-[#f5f5f5] p-1">
+                <button class="unit-btn active" data-unit="cm">cm</button>
+                <button class="unit-btn" data-unit="inch">inch</button>
+                <button class="unit-btn" data-unit="px">px</button>
+              </div>
+            </div>
+            <div class="rounded-lg border border-[#ebebeb] bg-white p-5 shadow-[0_1px_1px_#00000005,0_2px_2px_#0000000a]">
+              <p class="font-mono text-xs text-[#888888]">READOUT</p>
+              <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <dt class="text-[#888888]">Viewport</dt>
+                  <dd id="viewportReadout" class="mt-1 font-medium">-</dd>
+                </div>
+                <div>
+                  <dt class="text-[#888888]">CSS pixel ratio</dt>
+                  <dd id="ratioReadout" class="mt-1 font-medium">-</dd>
+                </div>
+                <div>
+                  <dt class="text-[#888888]">1 inch</dt>
+                  <dd id="inchReadout" class="mt-1 font-medium">-</dd>
+                </div>
+                <div>
+                  <dt class="text-[#888888]">10 cm</dt>
+                  <dd id="cmReadout" class="mt-1 font-medium">-</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="calibrate" class="border-y border-[#ebebeb] bg-white">
+        <div class="mx-auto max-w-[1400px] px-4 py-14 md:px-6 md:py-20">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs text-[#888888]">PRECISION CALIBRATION</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">Three ways to make the ruler real.</h2>
+          </div>
+          <div class="mt-8 grid gap-4 lg:grid-cols-3">
+            <article class="cal-card">
+              <span class="cal-index">01</span>
+              <h3>Auto-detect device</h3>
+              <p>Use browser viewport data, pixel ratio, and saved calibration state to create an instant scale estimate.</p>
+              <button id="autoDetectBtn" class="cal-action">Run auto-detect</button>
+              <p id="autoResult" class="cal-result">Ready to scan this screen.</p>
+            </article>
+            <article class="cal-card">
+              <span class="cal-index">02</span>
+              <h3>Screen diagonal</h3>
+              <p>Enter the physical diagonal from your device specs. We calculate a CSS PPI from the screen geometry.</p>
+              <label class="mt-5 block text-sm font-medium" for="diagonalInput">Diagonal size in inches</label>
+              <div class="mt-2 flex gap-2">
+                <input id="diagonalInput" class="form-input" type="number" min="3" max="100" step="0.1" value="13.3" />
+                <button id="diagonalBtn" class="cal-action shrink-0">Apply</button>
+              </div>
+              <p id="diagonalResult" class="cal-result">Best when your browser zoom is 100%.</p>
+            </article>
+            <article class="cal-card">
+              <span class="cal-index">03</span>
+              <h3>Credit card calibration</h3>
+              <p>Place a standard card on the guide. Adjust until the guide matches 85.60 mm by 53.98 mm.</p>
+              <div class="mt-5 rounded-md border border-[#d3e5ff] bg-[#f5f9ff] p-4">
+                <div id="cardGuide" class="mx-auto grid h-[54mm] w-[85.6mm] max-w-full place-items-center rounded-md border border-[#0070f3] bg-[#d3e5ff] text-center font-mono text-xs text-[#0761d1]">
+                  85.60mm x 53.98mm
+                </div>
+              </div>
+              <label class="mt-4 block text-sm font-medium" for="cardSlider">Guide width</label>
+              <input id="cardSlider" class="mt-2 w-full accent-[#171717]" type="range" min="180" max="520" value="324" />
+              <button id="cardBtn" class="cal-action mt-4">Save card calibration</button>
+              <p id="cardResult" class="cal-result">Highest accuracy after careful alignment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" class="mx-auto max-w-[1400px] px-4 py-14 md:px-6 md:py-20">
+        <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div>
+            <p class="font-mono text-xs text-[#888888]">BETTER THAN BASIC RULERS</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">Ideas to outperform the competitor.</h2>
+            <p class="mt-4 text-[#4d4d4d]">
+              The competitor covers the essentials: units, calibration, fullscreen, rotation, popup mode, help content,
+              device lists, and language links. Real Online Ruler can win by making accuracy more transparent and the
+              workspace more useful.
+            </p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {[
+              ['Accuracy confidence', 'Show whether scale is estimated, diagonal-calculated, or card-calibrated with a visible confidence label.'],
+              ['Edge placement', 'Let users pick top, bottom, left, right, or all edges instead of forcing one orientation.'],
+              ['Measurement guides', 'Add draggable guide lines, selection boxes, and live width, height, and diagonal readouts.'],
+              ['Saved profiles', 'Store named calibrations for laptop screen, external monitor, tablet, and phone.'],
+              ['Print check strip', 'Offer a printable verification strip so users can compare the screen scale with paper.'],
+              ['Privacy-first copy', 'Explain that calibration is stored locally and no camera or account is required.'],
+            ].map(([title, text]) => (
+              <article class="rounded-lg border border-[#ebebeb] bg-white p-5 shadow-[0_1px_1px_#00000005,0_2px_2px_#0000000a]">
+                <h3 class="font-medium">{title}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#4d4d4d]">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" class="bg-[#171717] text-white">
+        <div class="mx-auto grid max-w-[1400px] gap-8 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-3">
+          <div>
+            <p class="font-mono text-xs text-white/50">BEST RESULTS</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em]">Measure with less guesswork.</h2>
+          </div>
+          <div class="lg:col-span-2">
+            <ol class="grid gap-3 sm:grid-cols-3">
+              <li class="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <span class="font-mono text-xs text-white/45">01</span>
+                <p class="mt-3 text-sm leading-6 text-white/75">Set browser zoom to 100% before calibrating or measuring.</p>
+              </li>
+              <li class="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <span class="font-mono text-xs text-white/45">02</span>
+                <p class="mt-3 text-sm leading-6 text-white/75">Use screen diagonal for known devices, and credit card calibration for unknown screens.</p>
+              </li>
+              <li class="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <span class="font-mono text-xs text-white/45">03</span>
+                <p class="mt-3 text-sm leading-6 text-white/75">Recalibrate when moving the browser to another monitor or changing display scaling.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#ebebeb] bg-white">
+      <div class="mx-auto flex max-w-[1400px] flex-col gap-4 px-4 py-8 text-sm text-[#4d4d4d] md:flex-row md:items-center md:justify-between md:px-6">
+        <p>© 2026 Real Online Ruler. Built for realonlineruler.com.</p>
+        <p class="font-mono text-xs">AUTO / DIAGONAL / CARD CALIBRATION</p>
+      </div>
+    </footer>
+
+    <script>
+      const stage = document.getElementById('rulerStage');
+      const ppiValue = document.getElementById('ppiValue');
+      const accuracyNote = document.getElementById('accuracyNote');
+      const viewportReadout = document.getElementById('viewportReadout');
+      const ratioReadout = document.getElementById('ratioReadout');
+      const inchReadout = document.getElementById('inchReadout');
+      const cmReadout = document.getElementById('cmReadout');
+      const cardGuide = document.getElementById('cardGuide');
+      const cardSlider = document.getElementById('cardSlider');
+      const saved = JSON.parse(localStorage.getItem('real-ruler-calibration') || '{}');
+      const state = {
+        ppi: Number(saved.ppi) || 96,
+        unit: saved.unit || 'cm',
+        placement: saved.placement || 'top',
+        source: saved.source || 'Estimated from browser defaults. Calibrate for physical measurements.',
+      };
+
+      function saveState() {
+        localStorage.setItem('real-ruler-calibration', JSON.stringify(state));
+      }
+
+      function unitStep() {
+        if (state.unit === 'inch') return state.ppi;
+        if (state.unit === 'px') return 50;
+        return state.ppi / 2.54;
+      }
+
+      function labelFor(index) {
+        if (state.unit === 'inch') return `${index}in`;
+        if (state.unit === 'px') return `${index * 50}px`;
+        return `${index}cm`;
+      }
+
+      function renderEdge(edge) {
+        const axis = edge.dataset.axis;
+        const length = axis === 'x' ? stage.clientWidth : stage.clientHeight;
+        const step = unitStep();
+        const minor = state.unit === 'px' ? step / 5 : step / 10;
+        const count = Math.ceil(length / minor);
+        edge.innerHTML = '';
+
+        for (let i = 0; i <= count; i += 1) {
+          const pos = i * minor;
+          const tick = document.createElement('span');
+          const isMajor = state.unit === 'px' ? i % 5 === 0 : i % 10 === 0;
+          const isMid = !isMajor && i % 5 === 0;
+          tick.className = `tick ${isMajor ? 'major' : isMid ? 'mid' : 'minor'}`;
+          tick.style.setProperty('--pos', `${pos}px`);
+          if (isMajor) {
+            const label = document.createElement('b');
+            label.textContent = labelFor(i / (state.unit === 'px' ? 5 : 10));
+            tick.append(label);
+          }
+          edge.append(tick);
+        }
+      }
+
+      function updateReadouts() {
+        ppiValue.textContent = state.ppi.toFixed(1);
+        accuracyNote.textContent = state.source;
+        viewportReadout.textContent = `${window.innerWidth} x ${window.innerHeight}`;
+        ratioReadout.textContent = `${window.devicePixelRatio || 1}`;
+        inchReadout.textContent = `${Math.round(state.ppi)} px`;
+        cmReadout.textContent = `${Math.round((state.ppi / 2.54) * 10)} px`;
+      }
+
+      function render() {
+        stage.dataset.placement = state.placement;
+        document.querySelectorAll('.control-btn[data-placement]').forEach((button) => {
+          button.classList.toggle('active', button.dataset.placement === state.placement);
+        });
+        document.querySelectorAll('[data-unit]').forEach((button) => {
+          button.classList.toggle('active', button.dataset.unit === state.unit);
+        });
+        document.querySelectorAll('.ruler-edge').forEach(renderEdge);
+        updateReadouts();
+        saveState();
+      }
+
+      document.querySelectorAll('.control-btn[data-placement]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.placement = button.dataset.placement;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-unit]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.unit = button.dataset.unit;
+          render();
+        });
+      });
+
+      document.getElementById('autoDetectBtn').addEventListener('click', () => {
+        state.ppi = 96;
+        state.source = `Auto-detected baseline using ${window.devicePixelRatio || 1}x device pixel ratio. Use diagonal or card calibration for higher confidence.`;
+        document.getElementById('autoResult').textContent = 'Auto-detect applied and saved locally.';
+        render();
+      });
+
+      document.getElementById('diagonalBtn').addEventListener('click', () => {
+        const diagonal = Number(document.getElementById('diagonalInput').value);
+        if (!diagonal || diagonal < 3) return;
+        const screenDiagonalPx = Math.hypot(screen.width, screen.height);
+        state.ppi = screenDiagonalPx / diagonal;
+        state.source = `Calculated from a ${diagonal.toFixed(1)} inch screen diagonal.`;
+        document.getElementById('diagonalResult').textContent = `Applied ${state.ppi.toFixed(1)} PPI from screen geometry.`;
+        render();
+      });
+
+      cardSlider.addEventListener('input', () => {
+        cardGuide.style.width = `${cardSlider.value}px`;
+      });
+
+      document.getElementById('cardBtn').addEventListener('click', () => {
+        state.ppi = Number(cardSlider.value) / (85.6 / 25.4);
+        state.source = 'Calibrated from a standard 85.60 mm credit card width.';
+        document.getElementById('cardResult').textContent = `Saved ${state.ppi.toFixed(1)} PPI from card alignment.`;
+        render();
+      });
+
+      document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen?.();
+        } else {
+          await document.exitFullscreen?.();
+        }
+      });
+
+      window.addEventListener('resize', render);
+      render();
+    </script>
+  </body>
+</html>
